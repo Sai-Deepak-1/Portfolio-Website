@@ -60,6 +60,8 @@ canvas {
   animation: enter 1.1s ease-out;
 }
 .intro { z-index: 1 }
+.role-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px }
+.availability { color: var(--muted); font-size: 14px; line-height: 1.4 }
 .role {
   font: 500 14px var(--mono),monospace;
   text-transform: uppercase;
@@ -160,7 +162,8 @@ footer { padding: 22px 0 }
   .mark { font-size: 24px }
   .hero,.grid,.row { grid-template-columns: 1fr }
   .hero { padding: 60px 0 28px; justify-items: center; text-align: center }
-  .role,.location,.actions { justify-content: center }
+  .role-line,.role,.location,.actions { justify-content: center }
+  .availability { font-size: 13px }
   .role { font-size: 12px }
   h1 { font-size: min(15vw,84px); margin: 16px 0 }
   .location { font-size: 16px }
@@ -181,4 +184,61 @@ footer { padding: 22px 0 }
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *,*::before,*::after { animation: none !important; transition: none !important }
+}
+
+.missing { min-height: 100svh }
+.missing h1 { font-size: min(6vw,82px) }
+.controls,.search-trigger,.query,.filters { display: flex; align-items: center; gap: 10px }
+.search-trigger { width: auto; border-radius: 24px; padding: 0 15px }
+.search-trigger:hover,.query button:hover,.filters button:hover { transform: none }
+kbd,.sample,[cmdk-group-heading] { font: 12px var(--mono),monospace; color: var(--muted) }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.scrim { position: fixed; inset: 0; z-index: 3; background: #07071088; backdrop-filter: blur(6px) }
+.palette {
+  position: fixed;
+  top: min(15dvh, 128px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 4;
+  width: min(92%, 520px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px #0003;
+  overflow: hidden;
+  animation: enter .2s ease-out;
+}
+.query { padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--line); color: var(--muted) }
+.query button { border: none }
+.query input { font: inherit; color: var(--ink); background: none; border: none; flex: 1; min-width: 0; outline: none }
+.query:focus-within { border-color: var(--accent) }
+[cmdk-list] { padding: 8px; max-height: min(54dvh, 420px); overflow-y: auto; overscroll-behavior: contain }
+[cmdk-group-heading] { padding: 14px 12px 6px }
+[cmdk-item] { display: flex; justify-content: space-between; align-items: center; padding: 12px; cursor: pointer; border-radius: 10px }
+[cmdk-item] svg { color: var(--muted) }
+[cmdk-item][data-selected="true"] { background: color-mix(in srgb, var(--accent) 15%, transparent) }
+[cmdk-empty] { padding: 24px; color: var(--muted); text-align: center }
+.filters { margin-top: 24px; flex-wrap: wrap }
+.filters button { border-radius: 24px; width: auto; padding: 0 16px; font: inherit }
+.filters button[aria-pressed="true"] { color: var(--bg); background: var(--ink) }
+.entries { display: grid; gap: 26px }
+.entries small { margin-top: 6px; line-height: 1.65; letter-spacing: 0 }
+.sample { display: inline-block; vertical-align: middle; margin-left: 8px; color: var(--accent); letter-spacing: 0 }
+.skills { display: grid; gap: 14px; margin: 0; font-size: 17px }
+.skills div { display: grid; grid-template-columns: 6em 1fr; align-items: baseline }
+.skills dt { font: 13px var(--mono),monospace; color: var(--muted) }
+.skills dd { margin: 0 }
+@media (max-width: 760px) {
+  .missing h1 { font-size: 11vw }
+  .search-trigger { width: 44px; padding: 0 }
+  kbd { display: none }
+  .controls { gap: 5px }
+  .palette { top: 5dvh }
+  .skills { font-size: 16px }
+  .skills div { grid-template-columns: 5em 1fr }
+}
+@media (max-width: 390px) {
+  nav { gap: 8px; font-size: 13px }
+  .controls { gap: 0 }
+  .controls button { border: none }
 }
