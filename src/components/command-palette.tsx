@@ -5,17 +5,23 @@ import { Command } from "cmdk";
 import { ArrowUpRight, CornerDownLeft, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { profile, work } from "@/data/portfolio";
+import { useRouter } from "next/navigation";
+import { experiencePage, labels, profile, projects } from "@/config/portfolio";
+import { contacts, experiencePath, sectionLabel, showExperience, visibleSections } from "@/lib/portfolio";
 
 const subscribePlatform = () => () => {};
-const sections = ["Home", "Work", "About", "Experience", "Skills", "Certifications", "Contact"];
+const sections = [
+  { id: "top", label: labels.home },
+  ...visibleSections.map(id => ({ id, label: sectionLabel(id) })),
+];
 const links = [
-  ...work.map(project => ({ label: project.title, href: profile.github + "/" + project.repo })),
-  { label: "LinkedIn", href: profile.linkedin },
-  { label: "GitHub", href: profile.github },
+  ...(visibleSections.includes("work") ? projects.map(project => ({ label: project.title, href: project.url })) : []),
+  ...contacts,
+  ...(profile.resume ? [{ label: labels.resume, href: profile.resume }] : []),
 ];
 
-export default function CommandPalette() {
+export default function CommandPalette({ detail = false }: { detail?: boolean }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const destination = useRef<string | null>(null);
   const shortcutLabel = useSyncExternalStore(
@@ -37,8 +43,8 @@ export default function CommandPalette() {
     return () => document.removeEventListener("keydown", shortcut);
   }, []);
 
-  function navigate(label: string) {
-    destination.current = label === "Home" ? "top" : label.toLowerCase();
+  function navigate(id: string) {
+    destination.current = id;
     setOpen(false);
   }
 
@@ -46,6 +52,11 @@ export default function CommandPalette() {
     const id = destination.current;
     destination.current = null;
     if (!id) return;
+    if (detail) {
+      event.preventDefault();
+      router.push("/#" + id);
+      return;
+    }
     const target = document.getElementById(id);
     if (!target) return;
     event.preventDefault();
@@ -58,38 +69,43 @@ export default function CommandPalette() {
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className="search-trigger" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K" title="Search (Ctrl or ⌘ + K)">
+      <Dialog.Trigger className="search-trigger" aria-label={labels.palette} aria-keyshortcuts="Control+K Meta+K" title={labels.palette + " (" + shortcutLabel + ")"}>
         <Search size={17}/><kbd>{shortcutLabel}</kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="scrim"/>
         <Dialog.Content className="palette" aria-describedby={undefined} onCloseAutoFocus={focusDestination}>
-          <Dialog.Title className="sr-only">Command palette</Dialog.Title>
-          <Command label="Portfolio search" loop>
+          <Dialog.Title className="sr-only">{labels.palette}</Dialog.Title>
+          <Command label={labels.search} loop>
             <div className="query">
               <Search size={19}/>
-              <Command.Input placeholder="Search portfolio…" />
-              <Dialog.Close aria-label="Close palette"><X size={18}/></Dialog.Close>
+              <Command.Input placeholder={labels.search} />
+              <Dialog.Close aria-label={labels.close}><X size={18}/></Dialog.Close>
             </div>
             <Command.List>
-              <Command.Empty>No matches</Command.Empty>
-              <Command.Group heading="Jump to">
-                {sections.map(label => (
-                  <Command.Item key={label} onSelect={() => navigate(label)}>
+              <Command.Empty>{labels.noMatches}</Command.Empty>
+              <Command.Group heading={labels.jump}>
+                {sections.map(({ id, label }) => (
+                  <Command.Item key={id} onSelect={() => navigate(id)}>
                     {label}<CornerDownLeft size={15}/>
                   </Command.Item>
                 ))}
+                {showExperience && !detail && (
+                  <Command.Item onSelect={() => window.location.assign(experiencePath)}>
+                    {experiencePage.link}<ArrowUpRight size={16}/>
+                  </Command.Item>
+                )}
               </Command.Group>
-              <Command.Group heading="Projects and profiles">
+              <Command.Group heading={labels.links}>
                 {links.map(({ label, href }) => (
                   <Command.Item key={href} onSelect={() => { setOpen(false); window.location.assign(href); }}>
                     {label}<ArrowUpRight size={16}/>
                   </Command.Item>
                 ))}
               </Command.Group>
-              <Command.Group heading="Appearance">
+              <Command.Group heading={labels.appearance}>
                 <Command.Item keywords={["theme"]} onSelect={() => { setTheme(dark ? "light" : "dark"); setOpen(false); }}>
-                  Switch to {dark ? "light" : "dark"} mode
+                  {dark ? labels.light : labels.dark}
                   {dark ? <Sun size={16}/> : <Moon size={16}/>}
                 </Command.Item>
               </Command.Group>

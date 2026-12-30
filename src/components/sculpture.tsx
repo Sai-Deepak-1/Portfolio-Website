@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { theme } from "@/config/portfolio";
 
 export default function Sculpture() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -19,10 +20,7 @@ export default function Sculpture() {
       ctx.setTransform(2, 0, 0, 2, 540, 480);
       ctx.clearRect(-270, -240, 540, 480);
       const color = ctx.createLinearGradient(-195, 120, 198, -115);
-      color.addColorStop(0, "#419bff");
-      color.addColorStop(.38, "#7173ff");
-      color.addColorStop(.69, "#bc86ff");
-      color.addColorStop(1, "#ff9cbc");
+      for (const stop of theme.gradient) color.addColorStop(stop.offset, stop.color);
       ctx.strokeStyle = color;
       ctx.lineWidth = 1.05;
       ctx.rotate(-.48);
@@ -49,7 +47,7 @@ export default function Sculpture() {
     function sync() {
       cancelAnimationFrame(frame);
       draw();
-      if (visible && !reduce.matches) frame = requestAnimationFrame(animate);
+      if (visible && theme.animateArtwork && !reduce.matches) frame = requestAnimationFrame(animate);
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
