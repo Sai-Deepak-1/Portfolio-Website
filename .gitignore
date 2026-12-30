@@ -1,6 +1,10 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
+/.agents/skills/ui-review/
+/.agents/skills/dark-mode-polish/
+/.agents/skills/micro-interactions/
+/.agents/skills/typography-system/
 /node_modules
 /.pnp
 .pnp.js
