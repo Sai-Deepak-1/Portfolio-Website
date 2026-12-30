@@ -7,9 +7,9 @@ import { useTheme } from "next-themes";
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   return (
-    <button aria-label={labels.theme} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
-      <Sun size={19} className="sun" />
-      <Moon size={19} className="moon" />
+    <button className="theme-toggle" aria-label={labels.theme} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+      <Sun size={19} className="sun" aria-hidden="true" />
+      <Moon size={19} className="moon" aria-hidden="true" />
     </button>
   );
 }

@@ -35,6 +35,7 @@ export const theme = {
   light: { bg: "#fafafa", ink: "#16161c", muted: "#555661", line: "#dedee6", accent: "#6044cc" },
   dark: { bg: "#0b0b0e", ink: "#f5f5f7", muted: "#aaaab6", line: "#29292f", accent: "#b19aff" },
   animateArtwork: true,
+  projectGlow: true,
   gradient: [
     { offset: 0, color: "#419bff" },
     { offset: 0.38, color: "#7173ff" },

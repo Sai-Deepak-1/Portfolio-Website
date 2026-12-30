@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "skills:install": "node scripts/install-nyx-skills.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

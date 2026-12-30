@@ -23,6 +23,8 @@ Edit [src/config/portfolio.ts](src/config/portfolio.ts) to update the site. Its 
 
 ## Local development
 
+Run `npm run skills:install` to install or verify the four [Nyx UI skills](https://nyxui.com/skills) for Codex in this checkout. UI Review, Dark Mode Polish, Micro-interactions and Typography System live under `.agents/skills/`. They are optional development tools and stay out of the deployed site. If upstream Markdown changes, inspect the new version before updating its SHA-256 hash in the installer.
+
 Run `npm ci`, then `npm run dev`. Open [localhost:3000](http://localhost:3000) and [the experience page](http://localhost:3000/experience/).
 
 Run `npm run lint` and `npm run build` before publishing. The production site is a static export in `out/`. Rebuild after editing the config.

@@ -1,10 +1,16 @@
 :root {
+  --display: clamp(3.5rem, 1rem + 6.8vw, 6.75rem);
+  --section: clamp(1.625rem, 1rem + 2vw, 2.75rem);
+  --title: clamp(1.5rem, 1rem + .9vw, 2rem);
+  --lead: clamp(1.125rem, 1rem + .35vw, 1.375rem);
+  --meta: .875rem;
   color-scheme: light;
   --bg: var(--light-bg);
   --ink: var(--light-ink);
   --muted: var(--light-muted);
   --line: var(--light-line);
   --accent: var(--light-accent);
+  --panel: color-mix(in srgb, var(--bg), white 80%);
 }
 .dark {
   color-scheme: dark;
@@ -13,11 +19,15 @@
   --muted: var(--dark-muted);
   --line: var(--dark-line);
   --accent: var(--dark-accent);
+  --panel: color-mix(in srgb, var(--bg), var(--ink) 6%);
 }
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: 32px }
-body { background: var(--bg); color: var(--ink); margin: 0; transition: background-color .35s, color .35s }
+body { background: var(--bg); color: var(--ink); margin: 0; transition: background-color .18s, color .18s }
 h1,h2,h3,p { margin: 0 }
+h1,h2,h3 { text-wrap: balance }
+p,li { text-wrap: pretty }
+small,.period { font-variant-numeric: tabular-nums }
 a,button {
   color: inherit;
   text-decoration: none;
@@ -25,11 +35,11 @@ a,button {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  transition: color .2s, transform .25s, background-color .25s;
+  transition: color .15s, transform .15s, background-color .15s, border-color .15s;
 }
 a:hover,button:hover { color: var(--accent) }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
-svg { stroke-width: 1.65; transition: transform .28s; flex: none }
+svg { stroke-width: 1.65; transition: transform .18s; flex: none }
 a:hover svg { transform: translate(2px,-2px) }
 .frame { width: min(86%, 1152px); margin: auto }
 .skip { position: absolute; top: -100px; background: var(--bg); z-index: 2 }
@@ -48,9 +58,17 @@ button {
   width: 44px;
   cursor: pointer;
 }
-button:hover { transform: rotate(24deg) }
-.sun,.dark .moon { display: none }
-.dark .sun { display: block }
+.controls button:hover,.filters button:hover {
+  background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+}
+.theme-toggle { display: grid; place-items: center }
+.theme-toggle svg { grid-area: 1/1; transition: transform .18s ease-out, opacity .15s }
+.sun,.dark .moon { opacity: 0; transform: rotate(-45deg) scale(.55) }
+.dark .sun,.moon { opacity: 1; transform: none }
+@media (prefers-reduced-motion: no-preference) {
+  button:active,.magnetic:active { transform: scale(.97); transition-duration: 80ms }
+}
 .hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding: 48px 0 76px }
 canvas {
   display:block;
@@ -69,7 +87,7 @@ canvas {
   gap: 14px;
 }
 .role::before { content: ""; width: 32px; height: 2px; background: currentColor }
-h1 { font-size: min(8.1vw,108px); font-weight: 580; letter-spacing: -.078em; line-height: 1.1; margin: 19px 0 21px }
+h1 { font-size: var(--display); font-weight: 580; letter-spacing: -.072em; line-height: 1.08; margin: 20px 0 }
 .location { gap: 8px; font-size: 18px; color: var(--muted) }
 .actions { gap: 12px; margin-top: 42px }
 .actions .surface,.missing .actions a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line) }
@@ -94,12 +112,42 @@ h1 { font-size: min(8.1vw,108px); font-weight: 580; letter-spacing: -.078em; lin
 @keyframes enter { from { opacity: 0; transform: translateY(18px) } }
 #work,.row,footer { border-top: 1px solid var(--line) }
 #work { padding: 50px 0 88px }
-h2 { font-size: clamp(32px,3.2vw,44px); letter-spacing: -.055em; font-weight: 550 }
+h2 { font-size: var(--section); letter-spacing: -.05em; line-height: 1.15; font-weight: 550 }
 .heading a,footer { font-size: 14px; color: var(--muted) }
 .heading a:hover { color: var(--accent) }
 .grid,.row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px }
 .grid { margin-top: 32px }
-.project { display: block }
+.project { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: stretch; gap: 0; min-width: 0; border-radius: 18px }
+.project[data-glow]::before,.project[data-glow] .preview::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease-out;
+}
+.project[data-glow]::before {
+  inset: -12px;
+  z-index: -1;
+  border-radius: 28px;
+  background: radial-gradient(260px circle at var(--light-at, 50% 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.project[data-glow] .preview::after {
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(200px circle at var(--light-at, 50% 50%), #ffffff29, transparent);
+  box-shadow: inset 0 0 0 1px #ffffff30;
+}
+.project:focus-visible { outline-offset: 6px }
+.project:focus-visible .art { transform: scale(1.04) }
+@media (hover: hover) and (pointer: fine) {
+  .project[data-glow]:hover::before,.project[data-glow]:hover .preview::after { opacity: 1 }
+  .project:hover .art { transform: scale(1.05) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project:hover .art,.project:focus-visible .art { transform: none }
+  .project[data-glow]:hover::before,.project[data-glow]:hover .preview::after { background: none }
+}
 .preview {
   aspect-ratio: 1.85;
   overflow: hidden;
@@ -117,8 +165,7 @@ h2 { font-size: clamp(32px,3.2vw,44px); letter-spacing: -.055em; font-weight: 55
   background-image: radial-gradient(#ffffff38 .8px, transparent 1px);
   background-size: 16px 16px;
 }
-.art { width: 29%; aspect-ratio: 1; position: relative; transition: transform .6s cubic-bezier(.2,.8,.25,1) }
-.project:hover .art,.project:focus-visible .art { transform: scale(1.09) }
+.art { width: 29%; aspect-ratio: 1; position: relative; transition: transform .18s ease-out }
 .documents i {
   position: absolute;
   inset: -5% 8%;
@@ -147,10 +194,12 @@ h2 { font-size: clamp(32px,3.2vw,44px); letter-spacing: -.055em; font-weight: 55
 .identity i { position:absolute; inset: 0; border: 2px solid white; border-radius: 14%; clip-path: polygon(0 0,26% 0,26% 100%,0 100%,0 74%,100% 74%,100% 100%,74% 100%,74% 0,100% 0,100% 26%,0 26%) }
 .identity i:nth-child(2) { transform: rotate(90deg) }
 .identity i:last-child { inset: 49% -8% auto; clip-path:none; border-width:1px; box-shadow:0 0 14px 3px #ffc7fa }
-h3 { font-size: clamp(24px,2.1vw,32px); font-weight: 550; letter-spacing:-.04em; margin: 22px 0 8px }
+h3 { font-size: var(--title); font-weight: 550; letter-spacing:-.035em; line-height: 1.2; margin: 20px 0 8px; gap: 12px }
+.project p { max-width: 60ch; flex: 1 }
 .project p,small,footer { color: var(--muted); line-height: 1.6 }
-small { display: block; font: 13px var(--mono),monospace; margin-top: 16px }
-.row { padding: 64px 0; font-size: clamp(19px,1.6vw,24px); line-height: 1.55; letter-spacing: -.02em }
+small { display: block; font: .8125rem/1.6 var(--mono),monospace; margin-top: 16px; font-variant-numeric: tabular-nums }
+.row { padding: 64px 0; font-size: var(--lead); line-height: 1.55 }
+.row p { max-width: 60ch }
 .row a { margin-right: 26px }
 .row svg { width: 20px }
 #about a { margin-top: 12px; color: var(--accent) }
@@ -165,7 +214,7 @@ footer { padding: 22px 0 }
   .role-line,.role,.location,.actions { justify-content: center }
   .availability { font-size: 13px }
   .role { font-size: 12px }
-  h1 { font-size: min(15vw,84px); margin: 16px 0 }
+  h1 { font-size: clamp(2.75rem, .75rem + 12vw, 5.25rem); margin: 16px 0 }
   .location { font-size: 16px }
   .actions { margin-top: 28px }
   canvas { width: min(100%,420px); margin: 22px 0 0 }
@@ -173,7 +222,7 @@ footer { padding: 22px 0 }
   .row { gap: 16px }
   .grid { margin-top: 22px; gap: 44px }
   .heading a { font-size: 13px; gap: 4px }
-  h2 { font-size: clamp(24px,7vw,32px) }
+  h2 { font-size: clamp(1.5rem, 1rem + 3vw, 2rem) }
   footer { font-size: 13px }
 }
 @media(max-width: 370px) {
@@ -190,7 +239,6 @@ footer { padding: 22px 0 }
 .missing h1 { font-size: min(6vw,82px) }
 .controls,.search-trigger,.query,.filters { display: flex; align-items: center; gap: 10px }
 .search-trigger { width: auto; border-radius: 24px; padding: 0 15px }
-.search-trigger:hover,.query button:hover,.filters button:hover { transform: none }
 kbd,.sample,[cmdk-group-heading] { font: 12px var(--mono),monospace; color: var(--muted) }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .scrim { position: fixed; inset: 0; z-index: 3; background: #07071088; backdrop-filter: blur(6px) }
@@ -201,32 +249,34 @@ kbd,.sample,[cmdk-group-heading] { font: 12px var(--mono),monospace; color: var(
   translate: -50% 0;
   z-index: 4;
   width: min(92%, 520px);
-  background: var(--bg);
-  border: 1px solid var(--line);
+  background: var(--panel);
   border-radius: 20px;
-  box-shadow: 0 24px 80px #0003;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), 0 24px 80px #0003;
   overflow: hidden;
-  animation: enter .2s ease-out;
+  animation: enter .18s ease-out;
 }
 .query { padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--line); color: var(--muted) }
 .query button { border: none }
 .query input { font: inherit; color: var(--ink); background: none; border: none; flex: 1; min-width: 0; outline: none }
+.query input::placeholder { color: var(--muted) }
 .query:focus-within { border-color: var(--accent) }
 [cmdk-list] { padding: 8px; max-height: min(54dvh, 420px); overflow-y: auto; overscroll-behavior: contain }
-[cmdk-group-heading] { padding: 14px 12px 6px }
-[cmdk-item] { display: flex; justify-content: space-between; align-items: center; padding: 12px; cursor: pointer; border-radius: 10px }
+[cmdk-group-heading] { padding: 16px 12px 8px; letter-spacing: .05em }
+[cmdk-group] + [cmdk-group] { margin-top: 8px; border-top: 1px solid var(--line) }
+[cmdk-item] { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; min-height: 44px; cursor: pointer; border-radius: 10px; transition: background-color .1s }
 [cmdk-item] svg { color: var(--muted) }
 [cmdk-item][data-selected="true"] { background: color-mix(in srgb, var(--accent) 15%, transparent) }
+[cmdk-item][data-selected="true"] svg { color: var(--accent) }
 [cmdk-empty] { padding: 24px; color: var(--muted); text-align: center }
 .filters { margin-top: 24px; flex-wrap: wrap }
 .filters button { border-radius: 24px; width: auto; padding: 0 16px; font: inherit }
 .filters button[aria-pressed="true"] { color: var(--bg); background: var(--ink) }
-.entries { display: grid; gap: 26px }
-.entries small { margin-top: 6px; line-height: 1.65; letter-spacing: 0 }
+.entries { display: grid; gap: 24px }
+.entries small { margin-top: 8px }
 .sample { display: inline-block; vertical-align: middle; margin-left: 8px; color: var(--accent); letter-spacing: 0 }
-.skills { display: grid; gap: 14px; margin: 0; font-size: 17px }
+.skills { display: grid; gap: 16px; margin: 0; font-size: 1rem }
 .skills div { display: grid; grid-template-columns: 6em 1fr; align-items: baseline }
-.skills dt { font: 13px var(--mono),monospace; color: var(--muted) }
+.skills dt { font: var(--meta) var(--mono),monospace; color: var(--muted) }
 .skills dd { margin: 0 }
 @media (max-width: 760px) {
   .missing h1 { font-size: 11vw }
@@ -265,9 +315,9 @@ h1,.entries,.history,.skills dd,.row a { overflow-wrap: anywhere }
 .history-intro { padding: clamp(44px,7vw,96px) 0 }
 .history-intro a { color: var(--muted); font-size: 15px }
 .history-intro a:hover { color: var(--accent) }
-.history-intro p { font-size: clamp(17px,2vw,22px); color: var(--muted) }
-.history .period { font: 14px var(--mono),monospace; color: var(--accent); margin-bottom: 16px }
-.history .company,.history li { color: var(--muted); font-size: 17px; margin-top: 12px }
+.history-intro p { font-size: var(--lead); line-height: 1.55; color: var(--muted) }
+.history .period { font: var(--meta) var(--mono),monospace; font-variant-numeric: tabular-nums; color: var(--accent); margin-bottom: 16px }
+.history .company,.history li { color: var(--muted); font-size: 1.0625rem; margin-top: 12px }
 .history ul { padding-left: 20px }
 .history li::marker { color: var(--accent) }
 .history small { line-height: 1.7 }
