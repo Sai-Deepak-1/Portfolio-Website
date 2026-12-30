@@ -1,10 +1,5 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+export default {
   output: "export",
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  devIndicators: false,
   images: { unoptimized: true },
 };
-
-export default nextConfig;
