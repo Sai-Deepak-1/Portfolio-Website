@@ -1,17 +1,18 @@
+import { profile, labels } from "@/config/portfolio";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Sculpture from "@/components/sculpture";
 
-export const metadata = { title: "Page not found | Sai Deepak", robots: { index: false } };
+export const metadata = { title: labels.missing + " | " + profile.name, robots: { index: false } };
 
 export default function NotFound() {
   return (
     <main className="frame hero missing">
       <div className="intro">
-        <p className="role">Error 404</p>
-        <h1>Page not found<span>.</span></h1>
+        <p className="role">{labels.error}</p>
+        <h1>{labels.missing}<span>.</span></h1>
         <div className="actions">
-          <Link href="/" className="primary"><ArrowLeft size={18}/> Back home</Link>
+          <Link href="/" className="primary"><ArrowLeft size={18}/> {labels.backHome}</Link>
         </div>
       </div>
       <Sculpture />

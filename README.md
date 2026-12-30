@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Edit [src/config/portfolio.ts](src/config/portfolio.ts) to update the site. Its contents are public, including any hidden entries. Keep secrets out of this file.
 
-First, run the development server:
+| Setting | What it controls |
+| --- | --- |
+| `profile`, `hero`, `availability` | Name, initials, role, location, bio, links, primary action and optional work status |
+| `site`, `theme` | Canonical URL, SEO copy, theme defaults, colors, animation, search, filters and footer |
+| `sections`, `navigation`, `headings`, `labels` | Section visibility, order, heading text, navigation and interface copy |
+| `projects` | Cards, project URLs, search results and filter categories |
+| `experience`, `experiencePage` | Job history, homepage summary length and optional detail page |
+| `skills`, `sampleSkills`, `certifications` | Grouped skills, credentials, verification links and sample labels |
+| `magnet` | Spring settings for the main hero actions and experience link |
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Updating content
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Put your newest job first. Add a summary, highlights and tools to show on the detail page. Remove each job's `sample` flag once the content is real. Until then, the page is marked noindex and omitted from the sitemap.
+- Set `experiencePage.enabled` to `false` to show all job summaries on the homepage and disable the detail view. Remove `"experience"` from `sections` to hide both.
+- Set `sampleSkills` to `false` and remove certification sample flags after replacing the examples. Add a credential URL to make a certificate clickable.
+- Use a URL or a public file path for the résumé. For example, put a PDF at `public/resume.pdf` and set `profile.resume` to `"/resume.pdf"`.
+- For project artwork, use `"documents"`, `"identity"` or a path such as `"/images/project.webp"` under `public/`. Category buttons appear when `site.projectFilters` is enabled or the existing `NEXT_PUBLIC_PROJECT_FILTERS=true` environment override is set.
+- Set `magnet.enabled` to `false` to stop magnetic movement. Touch input and reduced-motion preferences already disable it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run `npm ci`, then `npm run dev`. Open [localhost:3000](http://localhost:3000) and [the experience page](http://localhost:3000/experience/).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `npm run lint` and `npm run build` before publishing. The production site is a static export in `out/`. Rebuild after editing the config.

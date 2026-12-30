@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --bg: #fafafa;
-  --ink: #16161c;
-  --muted: #555661;
-  --line: #dedee6;
-  --accent: #6044cc;
+  --bg: var(--light-bg);
+  --ink: var(--light-ink);
+  --muted: var(--light-muted);
+  --line: var(--light-line);
+  --accent: var(--light-accent);
 }
 .dark {
   color-scheme: dark;
-  --bg: #0b0b0e;
-  --ink: #f5f5f7;
-  --muted: #aaaab6;
-  --line: #29292f;
-  --accent: #b19aff;
+  --bg: var(--dark-bg);
+  --ink: var(--dark-ink);
+  --muted: var(--dark-muted);
+  --line: var(--dark-line);
+  --accent: var(--dark-accent);
 }
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: 32px }
@@ -36,10 +36,10 @@ a:hover svg { transform: translate(2px,-2px) }
 .skip:focus { top: 8px }
 header,nav,.actions,.heading,footer,.location,.role,h3 { display: flex; align-items: center }
 header,.heading,footer,h3 { justify-content: space-between }
-header { height: 92px }
+header { min-height: 92px; gap: 12px }
 .mark { font-weight: 750; font-size: 29px; letter-spacing: -.08em; gap: 0 }
-span,.role { color: var(--accent) }
-nav { gap: clamp(24px,3vw,48px); font-size: 15px; font-weight: 500 }
+h1 span,.mark span,.role { color: var(--accent) }
+nav { flex-wrap: wrap; justify-content: flex-end; gap: clamp(24px,3vw,48px); font-size: 15px; font-weight: 500 }
 button {
   background: transparent;
   border: 1px solid var(--line);
@@ -72,9 +72,9 @@ canvas {
 h1 { font-size: min(8.1vw,108px); font-weight: 580; letter-spacing: -.078em; line-height: 1.1; margin: 19px 0 21px }
 .location { gap: 8px; font-size: 18px; color: var(--muted) }
 .actions { gap: 12px; margin-top: 42px }
-.actions a { justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line) }
+.actions .surface,.missing .actions a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line) }
 .actions svg { width: 20px }
-.actions .primary {
+.actions .primary .surface,.missing .actions .primary {
   background: var(--ink);
   color: var(--bg);
   font-weight: 550;
@@ -85,8 +85,8 @@ h1 { font-size: min(8.1vw,108px); font-weight: 580; letter-spacing: -.078em; lin
   gap: 14px;
   margin-right: 6px;
 }
-.actions a:hover { transform: translateY(-3px) }
-.primary:hover svg { transform: translateY(3px) }
+.actions { flex-wrap: wrap }
+.magnetic:hover svg { transform: none }
 .intro > * { animation: enter .8s cubic-bezier(.2,.8,.25,1) backwards }
 .intro h1 { animation-delay: .08s }
 .intro .location { animation-delay: .16s }
@@ -157,7 +157,7 @@ small { display: block; font: 13px var(--mono),monospace; margin-top: 16px }
 footer { padding: 22px 0 }
 @media (max-width: 760px) {
   .frame { width: 89% }
-  header { height: 76px }
+  header { min-height: 76px }
   nav { gap: 16px; font-size: 14px }
   .mark { font-size: 24px }
   .hero,.grid,.row { grid-template-columns: 1fr }
@@ -179,7 +179,7 @@ footer { padding: 22px 0 }
 @media(max-width: 370px) {
   nav { gap: 10px; font-size: 13px }
   .actions { gap: 7px }
-  .actions .primary { padding: 0 16px }
+  .actions .primary .surface,.missing .actions .primary { padding: 0 16px }
 }
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
@@ -241,4 +241,37 @@ kbd,.sample,[cmdk-group-heading] { font: 12px var(--mono),monospace; color: var(
   nav { gap: 8px; font-size: 13px }
   .controls { gap: 0 }
   .controls button { border: none }
+}
+
+.magnetic { border-radius: 32px; justify-self: start }
+.surface,.surface-label { display: inline-flex; align-items: center; gap: inherit; pointer-events: none }
+.experience-link .surface {
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 19px;
+  min-height: 46px;
+}
+.experience-link:hover .surface { border-color: var(--accent) }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .surface,.surface-label { transform: none !important }
+}
+.magnetic:focus-visible span { transform: none !important }
+.actions:empty { display: none }
+h1,.entries,.history,.skills dd,.row a { overflow-wrap: anywhere }
+.entries,.row > div,.skills { min-width: 0 }
+.custom-art { object-fit: cover }
+.history-intro { padding: clamp(44px,7vw,96px) 0 }
+.history-intro a { color: var(--muted); font-size: 15px }
+.history-intro a:hover { color: var(--accent) }
+.history-intro p { font-size: clamp(17px,2vw,22px); color: var(--muted) }
+.history .period { font: 14px var(--mono),monospace; color: var(--accent); margin-bottom: 16px }
+.history .company,.history li { color: var(--muted); font-size: 17px; margin-top: 12px }
+.history ul { padding-left: 20px }
+.history li::marker { color: var(--accent) }
+.history small { line-height: 1.7 }
+@media (max-width: 760px) {
+  .history-intro h1 { font-size: min(14vw,84px) }
+  .history .row { gap: 28px }
 }
