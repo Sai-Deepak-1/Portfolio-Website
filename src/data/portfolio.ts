@@ -12,6 +12,7 @@ export const work = [
     stack: "Next.js · FastAPI · OpenAI · AWS",
     repo: "Unstructured-Document-Insights-on-AWS",
     artwork: "documents",
+    category: "AI",
   },
   {
     title: "Biometric voter ID",
@@ -19,5 +20,22 @@ export const work = [
     stack: "Python · Flask · OpenCV",
     repo: "Biometric-Voter-Identification-System",
     artwork: "identity",
+    category: "Computer vision",
   },
+];
+
+// Replace the sample entries and set sample to false when publishing real details.
+export const experience = [
+  { role: "Full-stack engineer", company: "Example Studio", dates: "2024 – Present", sample: true },
+];
+
+export const sampleSkills = true;
+export const skills = [
+  { group: "Frontend", tools: ["React", "Next.js", "TypeScript"] },
+  { group: "Backend", tools: ["Java", "Python", "FastAPI"] },
+  { group: "Cloud", tools: ["AWS", "Docker"] },
+];
+
+export const certifications = [
+  { name: "Cloud fundamentals", issuer: "Example Academy", year: "2026", url: "", sample: true },
 ];

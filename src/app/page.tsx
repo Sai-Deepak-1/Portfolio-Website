@@ -1,8 +1,14 @@
 import { ArrowDown, ArrowUpRight, Github, Linkedin, MapPin } from "lucide-react";
-import { profile, work } from "@/data/portfolio";
+import { profile, experience, skills, sampleSkills, certifications } from "@/data/portfolio";
 import { ModeToggle } from "@/components/shared/mode-toggle";
 import Sculpture from "@/components/sculpture";
 import Footer from "@/components/sections/footer";
+
+import CommandPalette from "@/components/command-palette";
+import Projects from "@/components/projects";
+import ScrollReveal from "@/components/scroll-reveal";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -14,10 +20,11 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
-          <ModeToggle />
+          <div className="controls"><CommandPalette /><ModeToggle /></div>
         </nav>
       </header>
       <main>
+        <ScrollReveal />
         <section className="hero" aria-labelledby="name">
           <div className="intro">
             <p className="role">Full-stack engineer</p>
@@ -36,24 +43,46 @@ export default function Home() {
             <h2>Selected work</h2>
             <a href={profile.github + "?tab=repositories"}>All projects <ArrowUpRight size={17}/></a>
           </div>
-          <div className="grid">
-            {work.map(project => (
-              <a className="project" key={project.repo} href={profile.github + "/" + project.repo}>
-                <div className={`preview ${project.artwork}`} aria-hidden="true">
-                  <div className="art"><i/><i/><i/></div>
-                </div>
-                <h3>{project.title} <ArrowUpRight /></h3>
-                <p>{project.summary}</p>
-                <small>{project.stack}</small>
-              </a>
-            ))}
-          </div>
+          <Projects filters={process.env.NEXT_PUBLIC_PROJECT_FILTERS === "true"} />
         </section>
         <section id="about" className="row">
           <h2>About</h2>
           <div>
             <p>I build web apps and APIs with Java, Python and Next.js. My recent projects explore document search and computer vision.</p>
             {profile.resume && <a href={profile.resume}>Résumé <ArrowUpRight/></a>}
+          </div>
+        </section>
+        <section id="experience" className="row">
+          <h2>Experience</h2>
+          <div className="entries">
+            {experience.map(job => (
+              <div key={job.company + job.dates}>
+                <p>{job.role} {job.sample && <span className="sample">Sample</span>}</p>
+                <small>{job.company} · {job.dates}</small>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section id="skills" className="row">
+          <h2>Skills{sampleSkills && <span className="sample">Sample</span>}</h2>
+          <dl className="skills">
+            {skills.map(skill => (
+              <div key={skill.group}><dt>{skill.group}</dt><dd>{skill.tools.join(" · ")}</dd></div>
+            ))}
+          </dl>
+        </section>
+        <section id="certifications" className="row">
+          <h2>Certifications</h2>
+          <div className="entries">
+            {certifications.map(cert => (
+              <div key={cert.name}>
+                <p>
+                  {cert.url ? <a href={cert.url}>{cert.name} <ArrowUpRight/></a> : cert.name}
+                  {cert.sample && <span className="sample">Sample</span>}
+                </p>
+                <small>{cert.issuer} · {cert.year}</small>
+              </div>
+            ))}
           </div>
         </section>
         <section id="contact" className="row">
