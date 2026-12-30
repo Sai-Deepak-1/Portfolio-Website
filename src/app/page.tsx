@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight, Github, Linkedin, MapPin } from "lucide-react";
+import { availability } from "@/config/availability";
 import { profile, experience, skills, sampleSkills, certifications } from "@/data/portfolio";
 import { ModeToggle } from "@/components/shared/mode-toggle";
 import Sculpture from "@/components/sculpture";
@@ -27,7 +28,10 @@ export default function Home() {
         <ScrollReveal />
         <section className="hero" aria-labelledby="name">
           <div className="intro">
-            <p className="role">Full-stack engineer</p>
+            <div className="role-line">
+              <p className="role">Full-stack engineer</p>
+              {availability.enabled && <p className="availability">{availability.text}</p>}
+            </div>
             <h1 id="name">Sai Deepak<span>.</span></h1>
             <p className="location"><MapPin size={18} /> Hyderabad, India</p>
             <div className="actions">

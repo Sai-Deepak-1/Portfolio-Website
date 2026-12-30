@@ -60,6 +60,8 @@ canvas {
   animation: enter 1.1s ease-out;
 }
 .intro { z-index: 1 }
+.role-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px }
+.availability { color: var(--muted); font-size: 14px; line-height: 1.4 }
 .role {
   font: 500 14px var(--mono),monospace;
   text-transform: uppercase;
@@ -160,7 +162,8 @@ footer { padding: 22px 0 }
   .mark { font-size: 24px }
   .hero,.grid,.row { grid-template-columns: 1fr }
   .hero { padding: 60px 0 28px; justify-items: center; text-align: center }
-  .role,.location,.actions { justify-content: center }
+  .role-line,.role,.location,.actions { justify-content: center }
+  .availability { font-size: 13px }
   .role { font-size: 12px }
   h1 { font-size: min(15vw,84px); margin: 16px 0 }
   .location { font-size: 16px }
